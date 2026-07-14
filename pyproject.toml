@@ -1,0 +1,9 @@
+[project]
+name = "envaudit-cli"
+version = "0.1.0"
+description = "Audit .env files against a required-key schema"
+authors = [{ name = "Evan Parker" }]
+requires-python = ">=3.10"
+
+[project.scripts]
+envaudit = "envaudit.cli:main"
