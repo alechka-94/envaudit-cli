@@ -48,6 +48,11 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(report.empty, ["B"])
         self.assertFalse(report.ok)
 
+    def test_empty_value_is_not_missing(self):
+        report = audit({"A": ""}, ["A"])
+        self.assertEqual(report.missing, [])
+        self.assertEqual(report.empty, ["A"])
+
     def test_ok_when_all_present(self):
         report = audit({"A": "1"}, ["A"])
         self.assertTrue(report.ok)
